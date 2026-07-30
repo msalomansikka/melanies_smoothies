@@ -13,7 +13,7 @@ st.write(
 name_on_order = st.text_input('Name on Smoothie:')
 st.write("The name on the Smoothie will be:", name_on_order)
 
-cnx = st.connection("snowflake")
+cnx = st.connection("my_connection", type="snowflake")
 session = cnx.session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 
